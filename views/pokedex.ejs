@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pokédex</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+
+<body class="container">
+
+    <h3 class="center-align">Registrar Pokémon</h3>
+
+    <form action="/pokedex" method="POST">
+        <div class="input-field"><input type="text" name="nombre" required><label>Nombre</label></div>
+        <div class="input-field"><input type="text" name="tipo" required><label>Tipo</label></div>
+        <div class="input-field"><input type="text" name="habilidad" required><label>Habilidad</label></div>
+        <div class="input-field"><input type="text" name="region" required><label>Región</label></div>
+        <div class="input-field"><input type="text" name="evolucion" required><label>Evolución</label></div>
+        <button type="submit" class="btn">Guardar</button>
+    </form>
+
+    <% if (typeof pokedex !=='undefined' && pokedex.length> 0) { %>
+        <h4 class="center-align">Pokémon Registrados</h4>
+        <table class="striped">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Habilidad</th>
+                    <th>Región</th>
+                    <th>Evolución</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% pokedex.forEach(p=> { %>
+                    <tr>
+                        <td>
+                            <%= p.nombre %>
+                        </td>
+                        <td>
+                            <%= p.tipo %>
+                        </td>
+                        <td>
+                            <%= p.habilidad %>
+                        </td>
+                        <td>
+                            <%= p.region %>
+                        </td>
+                        <td>
+                            <%= p.evolucion %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+        <% } %>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+
+</html>
